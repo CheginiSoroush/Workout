@@ -1,10 +1,12 @@
 :81 {
+	# Only the app's own port may be reached through the transform
+	# parameter; arbitrary localhost ports are not proxied (SSRF guard).
 	@transform_port_query {
-		query XTransformPort=*
+		query XTransformPort=3000
 	}
 
 	handle @transform_port_query {
-		reverse_proxy localhost:{query.XTransformPort} {
+		reverse_proxy localhost:3000 {
 			header_up Host {host}
 			header_up X-Forwarded-For {remote_host}
 			header_up X-Forwarded-Proto {scheme}

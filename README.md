@@ -91,6 +91,25 @@ bun run dev            # develop → http://localhost:3000
 bun run build:static   # static build for GitHub Pages
 ```
 
+### 🔒 Standalone security
+
+The GitHub Pages build is static (data stays in your browser). The standalone
+server (`bun run build && bun run start`) exposes an API over your workout
+data, so it is guarded:
+
+- **Without configuration**, the API only answers on `localhost`. Exposing it
+  on a public host without a token returns `403` instead of your data.
+- **To use it beyond localhost**, set a long random token and open the app
+  once with it in the URL; it is stored as an httpOnly cookie afterwards:
+
+  ```bash
+  WORKOUT_TOKEN="$(openssl rand -hex 32)" bun run start
+  # then visit: http://your-host:3000/?workout_token=<the token>
+  ```
+
+  API clients can instead send `x-workout-token: <token>` or
+  `Authorization: Bearer <token>`. Never commit the token.
+
 ## 👤 Author
 
 | | |
