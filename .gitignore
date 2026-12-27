@@ -63,3 +63,6 @@ db/
 # sandbox runtime artifacts (not needed in repo)
 .zscripts/dev.pid
 tool-results/
+
+# personal agent worklog — do not publish new entries
+worklog.md
