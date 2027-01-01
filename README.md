@@ -16,6 +16,8 @@
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-New_York-000000?logo=shadcnui&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-⚡_runtime-F472B6)
+[![Tests](https://img.shields.io/badge/tests-22%20passing-2EA043)](#-tests)
+[![License](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey)](LICENSE)
 
 [🌐 Live Site](https://cheginisoroush.github.io/Workout/) · [Portfolio](https://imsoroush.ir) · [GitHub Profile](https://github.com/CheginiSoroush)
 
@@ -91,24 +93,63 @@ bun run dev            # develop → http://localhost:3000
 bun run build:static   # static build for GitHub Pages
 ```
 
-### 🔒 Standalone security
+### 🔒 Standalone security — the `WORKOUT_TOKEN` model
 
-The GitHub Pages build is static (data stays in your browser). The standalone
-server (`bun run build && bun run start`) exposes an API over your workout
-data, so it is guarded:
+The GitHub Pages build is static: it has no API routes and your data stays in
+your browser. The standalone server (`bun run build && bun run start`) does
+expose an API over your workout data, so every `/api/*` request is guarded by
+middleware (`src/middleware.ts`):
 
-- **Without configuration**, the API only answers on `localhost`. Exposing it
-  on a public host without a token returns `403` instead of your data.
-- **To use it beyond localhost**, set a long random token and open the app
-  once with it in the URL; it is stored as an httpOnly cookie afterwards:
+- **No token configured (local-only mode):** the API only answers requests
+  whose `Host` is loopback (`localhost`, `127.0.0.1`, `[::1]`). Exposing the
+  server on a public host without a token returns `403` instead of your data —
+  it fails closed rather than serving or deleting anything.
+- **Token configured:** set a long random `WORKOUT_TOKEN` on the server, then
+  open the app once with it in the URL. The middleware stores it as an
+  `httpOnly`, `SameSite=strict` cookie (30 days) and redirects to a clean URL,
+  so the web UI keeps working and the token does not linger in the address bar:
 
   ```bash
   WORKOUT_TOKEN="$(openssl rand -hex 32)" bun run start
-  # then visit: http://your-host:3000/?workout_token=<the token>
+  # then visit once: http://your-host:3000/?workout_token=<your-long-random-token>
   ```
 
-  API clients can instead send `x-workout-token: <token>` or
-  `Authorization: Bearer <token>`. Never commit the token.
+- **API clients** can instead send the token as an `x-workout-token` header or
+  as `Authorization: Bearer <token>`. Comparisons are constant-time; a missing
+  or wrong token gets `401 Unauthorized`. Non-API pages stay reachable — only
+  the data API is locked.
+- Never commit the token, and treat anyone holding it as having full access to
+  the workout data on that instance.
+
+### 🧑 Neutral defaults — no personal data shipped
+
+The profile values bundled with the app (age, height, start/target weight) are
+**neutral placeholders, not the author's personal data**. On first run the
+onboarding flow asks for your own goal, weight and height, and those values
+replace the defaults from then on. Nothing personal needs to be scrubbed before
+sharing or self-hosting a copy.
+
+## 🧪 Tests
+
+```bash
+bun test        # 22 tests (also: bun run test)
+```
+
+- **15 auth/middleware tests** (`src/middleware.test.ts`) — loopback-only mode
+  without a token (`403` on public hosts), token mode via header / Bearer /
+  cookie (`401` on missing or wrong tokens), and the one-time cookie bootstrap.
+- **6 API validation tests** (`src/app/api/weights/route.test.ts`) — zod input
+  validation on `POST`/`DELETE /api/weights` (out-of-range or non-numeric
+  weight, malformed date, empty body, missing `id` → `400`).
+- **1 API smoke test** (`src/app/api/route.test.ts`) — `GET /api` responds `200`.
+
+## 📄 License
+
+**All rights reserved** — see [LICENSE](LICENSE). This repository is public
+for viewing and reference only; it is **not** open source. No part of the code,
+training-program content, text, images or other materials may be copied,
+modified, redistributed or used in any way without the copyright holder's prior
+express written permission.
 
 ## 👤 Author
 
@@ -158,6 +199,25 @@ bun install
 bun run dev            # توسعه → http://localhost:3000
 bun run build:static   # خروجی استاتیک برای GitHub Pages
 ```
+
+### 🔒 امنیت و تست‌ها
+
+نسخهٔ GitHub Pages استاتیک است و API ندارد؛ داده‌ها در مرورگر خودت می‌ماند. در
+حالت سرور مستقل، همهٔ درخواست‌های `/api/*` با میدل‌ور محافظت می‌شوند: بدون
+`WORKOUT_TOKEN` فقط از `localhost` پاسخ می‌دهد و روی هاست عمومی `403` برمی‌گرداند؛
+با تنظیم یک توکن تصادفیِ بلند، دسترسی فقط با هدر `x-workout-token`، هدر
+`Authorization: Bearer` یا کوکی httpOnly ممکن است و توکن اشتباه/نبود توکن `401`
+می‌گیرد. مقادیر پیش‌فرض پروفایل (سن، قد، وزن) خنثی و جای‌نگهدارند — دادهٔ شخصی
+سازنده نیستند و در Onboarding با مقادیر خودت جایگزین می‌شوند.
+
+تست‌ها: **۲۲ تست** با `bun test` — ۱۵ تست احراز هویت/میدل‌ور، ۶ تست اعتبارسنجی
+API وزن‌ها و ۱ تست سلامت `GET /api`.
+
+### 📄 لایسنس
+
+**تمام حقوق محفوظ است (All rights reserved)** — [LICENSE](LICENSE) را ببین.
+این ریپو فقط برای مشاهده و مرجع عمومی است و متن‌باز نیست؛ استفاده، کپی یا
+بازنشر بدون اجازهٔ کتبی قبلی صاحب اثر مجاز نیست.
 
 ### 👤 سازنده
 
