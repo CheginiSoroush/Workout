@@ -1,17 +1,13 @@
-# Dependabot — به‌روزرسانی خودکار وابستگی‌ها و اکشن‌ها (هفتگی)
-# اکشن‌های ورک‌فلوی SHA-pinned هستند؛ در صورت انتشار نسخهٔ جدید،
-# Dependabot با کمک کامنت نسخه، SHA را به تگ تازه ارتقا می‌دهد.
+# Dependabot — به‌روزرسانی خودکار اکشن‌های ورک‌فلوی (هفتگی)
+# اکشن‌های deploy-pages.yml به SHA کامیت پین شده‌اند؛ کامنت نسخهٔ کنار
+# هر SHA به Dependabot می‌گوید ارتقاها را به SHA تازهٔ چه نسخه‌ای پیشنهاد دهد.
+#
+# نکته: اکوسیستم npm عمداً فعال نیست — این ریپو با Bun مدیریت می‌شود
+# (فقط bun.lock دارد) و updater دیپندابوت با آن خطا می‌دهد («Bun is
+# misconfigured» — بدون package-lock/yarn/pnpm-lock). وابستگی‌های npm
+# را دستی با `bun update` به‌روز نگه می‌داریم.
 version: 2
 updates:
-  # وابستگی‌های پکیج (bun.lock → ecosystem npm)
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "chore(deps)"
-
-  # اکشن‌های GitHub در .github/workflows
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
