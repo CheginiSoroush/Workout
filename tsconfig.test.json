@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["bun-types"],
+    "incremental": false
+  },
+  "include": ["src/**/*.test.ts"],
+  "exclude": ["node_modules"]
+}
