@@ -948,7 +948,7 @@ function hevyPromptSheet(mode: "base" | "machine"): string {
   L.push("");
   L.push("ABOUT ME");
   L.push(
-    "- Male, 25 y/o, 180 cm. Goal: body recomposition (fat loss + muscle) - swimmer's V-taper."
+    "- [age] y/o, [height] cm, [male/female]. Goal: body recomposition (fat loss + muscle) - swimmer's V-taper."
   );
   L.push(
     "- Split: Push / Pull / Legs+Abs - 3 sessions per week (Sat = Push, Mon = Pull, Wed = Legs+Abs)."

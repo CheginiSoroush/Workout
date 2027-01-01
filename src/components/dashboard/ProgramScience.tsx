@@ -52,7 +52,7 @@ const PROVEN_CORE: { title: string; text: string; sources: SourceLink[] }[] = [
     sources: [],
   },
   {
-    title: "پروتئین ۲ گرم × وزن هدف (~۱۷۰ گرم)",
+    title: "پروتئین ۲ گرم × وزن هدف (~۱۵۰ گرم)",
     text: "در کسری کالری تا ۲.۲ گرم/کیلو توصیه می‌شود؛ اشباع رشد حدود ۱.۶.",
     sources: [
       {

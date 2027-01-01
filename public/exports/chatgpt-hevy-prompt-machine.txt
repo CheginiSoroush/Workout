@@ -2,7 +2,7 @@ You are connected to my Hevy account via the Hevy tool/plugin.
 Use it to CREATE the 3 workout routines below in my Hevy account - exactly as specified.
 
 ABOUT ME
-- Male, 25 y/o, 180 cm. Goal: body recomposition (fat loss + muscle) - swimmer's V-taper.
+- [age] y/o, [height] cm, [male/female]. Goal: body recomposition (fat loss + muscle) - swimmer's V-taper.
 - Split: Push / Pull / Legs+Abs - 3 sessions per week (Sat = Push, Mon = Pull, Wed = Legs+Abs).
 - Equipment version: MACHINE (weeks 1-2) - machine-first on purpose: fixed path, safe without a spotter while learning the patterns. The free-weight version starts week 3.
 

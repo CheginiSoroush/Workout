@@ -104,7 +104,7 @@ export default function Dashboard() {
           <div className="relative max-w-6xl mx-auto px-4 py-12 sm:py-16">
             <Badge className="mb-4 gap-1.5 h-auto py-1.5 px-3">
               <Flame className="w-3.5 h-3.5" />
-              نسخه شخصی‌سازی‌شده — ۲۵ ساله • ۱۸۰ سانت • ۹۶ کیلو
+              نسخهٔ نمونه — ۳۰ ساله • ۱۷۵ سانت • ۸۰ کیلو
             </Badge>
             <h1 className="text-3xl sm:text-5xl font-black leading-tight max-w-2xl">
               مسیر تو به{" "}
