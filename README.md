@@ -110,7 +110,7 @@ middleware (`src/middleware.ts`):
   so the web UI keeps working and the token does not linger in the address bar:
 
   ```bash
-  WORKOUT_TOKEN=<your-long-random-token> bun run start
+  WORKOUT_TOKEN="$(openssl rand -hex 32)" bun run start
   # then visit once: http://your-host:3000/?workout_token=<your-long-random-token>
   ```
 
