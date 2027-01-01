@@ -51,10 +51,12 @@ export interface WorkoutDay {
 }
 
 export const PROFILE = {
-  age: 25,
-  height: 180,
-  startWeight: 96,
-  targetWeight: 85,
+  // مقادیر پیش‌فرض خنثی — دادهٔ شخصی نیستند؛ کاربر وزن/قد خودش را در
+  // Onboarding وارد می‌کند و از آن پس همان مقادیر شخصی جایگزین می‌شوند.
+  age: 30,
+  height: 175,
+  startWeight: 80,
+  targetWeight: 75,
   goal: "فرم شناگری (V-Taper) + کاهش چربی",
   proteinPerTargetKg: 2.0, // گرم به ازای هر کیلو وزن هدف
   calorieDeficit: 500,
@@ -602,7 +604,7 @@ export const NUTRITION_NOTES = [
   },
   {
     title: "پروتئین",
-    text: "حدود ۱۶۰ تا ۱۸۰ گرم در روز (۲ گرم × وزن هدف). هر وعده ۳۰–۴۰ گرم: مرغ، تخم‌مرغ، ماهی، لبنیات کم‌چرب.",
+    text: "حدود ۱۴۰ تا ۱۶۰ گرم در روز (۲ گرم × وزن هدف). هر وعده ۳۰–۴۰ گرم: مرغ، تخم‌مرغ، ماهی، لبنیات کم‌چرب.",
   },
   {
     title: "کراتین",
@@ -703,7 +705,7 @@ export const SOURCES: SourceItem[] = [
     ],
   },
   {
-    principle: "پروتئین ۱۶۰–۱۸۰ گرم در روز (۲ گرم × وزن هدف)",
+    principle: "پروتئین ۱۴۰–۱۶۰ گرم در روز (۲ گرم × وزن هدف)",
     origin: "استاندارد علم تغذیه ورزشی",
     science: "متاآنالیز Morton 2018: نقطه اشباع رشد عضله حدود ۱.۶ گرم/کیلو — در کسری کالری تا ۲.۲ توصیه می‌شه",
     links: [{ label: "Morton 2018 (PMID 28675001)", url: "https://pubmed.ncbi.nlm.nih.gov/28675001/" }],
